@@ -1,0 +1,920 @@
+% =========================================================
+%  EXAM ONLINE SYSTEM -- BÁO CÁO ĐỒ ÁN
+%  Môn học: PRJ301 / Java Web Application Development
+% =========================================================
+
+\documentclass[11pt,a4paper]{report}
+
+% =====================================================================
+% PACKAGES & FONT 
+% =====================================================================
+\usepackage{fontspec}
+\usepackage[vietnamese,english]{babel}
+
+% Căn lề chuẩn đóng cuốn
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm, headheight=14pt]{geometry}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{courier}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=black, citecolor=black, bookmarks=true]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% Ép khoảng cách các danh sách gọn gàng hơn
+\setlist{itemsep=2pt, topsep=4pt, parsep=0pt, partopsep=0pt}
+
+% =====================================================================
+% COLOR DEFINITIONS
+% =====================================================================
+\definecolor{bluedark}{HTML}{1E3A5F}
+\definecolor{bluemed}{HTML}{2B4C7E}
+\definecolor{bluelight}{HTML}{D0E4F7}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{keywordblue}{rgb}{0.13,0.29,0.53}
+
+% =====================================================================
+% LISTING STYLES (Cấu hình riêng cho Java Web & Database)
+% =====================================================================
+\lstdefinestyle{JavaStyle}{
+  backgroundcolor=\color{backcolour}, 
+  commentstyle=\color{codegreen}, 
+  keywordstyle=\color{keywordblue}\bfseries,
+  numberstyle=\tiny\color{codegray}, 
+  stringstyle=\color{codepurple}, 
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true, 
+  captionpos=b, 
+  keepspaces=true, 
+  numbers=left, 
+  numbersep=5pt, 
+  showstringspaces=false,
+  tabsize=2, 
+  frame=single, 
+  rulecolor=\color{black}, 
+  language=Java,
+}
+
+\lstdefinestyle{SQLStyle}{
+  backgroundcolor=\color{backcolour}, 
+  commentstyle=\color{codegreen}, 
+  keywordstyle=\color{keywordblue}\bfseries,
+  numberstyle=\tiny\color{codegray}, 
+  stringstyle=\color{codepurple}, 
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true, 
+  captionpos=b, 
+  keepspaces=true, 
+  numbers=left, 
+  numbersep=5pt, 
+  showstringspaces=false,
+  tabsize=2, 
+  frame=single, 
+  rulecolor=\color{black}, 
+  language=SQL,
+}
+
+% Set mặc định là Java cho đồ án này
+\lstset{style=SQLStyle}
+
+\begin{document}
+\begin{titlepage}
+    \begin{center}
+        \vspace*{1cm}
+        
+        \Large
+        \textbf{FPT UNIVERSITY} \\
+        \vspace{0.5cm}
+        \textbf{DEPARTMENT OF COMPUTING FUNDAMENTAL} \\
+        
+        \vspace{3cm}
+        
+        \textbf{PROJECT REPORT} \\
+        \vspace{0.5cm}
+        \Huge
+        \textbf{EXAM ONLINE SYSTEM} \\
+        
+        \vspace{2cm}
+        
+        \Large
+        \textbf{Course:} Java Web Application Development (PRJ301)
+        
+        \textbf{Instructor:} Dr. Le Van Chung, Ph.D \\
+         \vspace{2cm}
+        \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Full Name} & \textbf{Student ID} \\ 
+        
+        \hline
+        Vu Hong Quan & HE19xxxx \\ 
+        \hline
+        Nguyen Viet Hoang & HE19xxxx \\ 
+        \hline
+    \end{tabular}
+    
+        
+        \vspace{2.5cm}
+        
+        \Large
+        Hanoi, 2026
+    \end{center}
+\end{titlepage}
+\newpage
+
+% --- Table of Contents ---
+\tableofcontents
+
+\newpage
+
+\chapter{INTRODUCTION AND SYSTEM BUSINESS REQUIREMENTS}
+
+\section{Project Context}
+The boom in online education has fundamentally changed traditional teaching and learning methods, leading to an urgent need for automated exam creation and organization. In practical teaching, especially for natural sciences like Mathematics, teachers often spend a significant amount of time manually compiling question banks, shuffling exams, and grading. This requires a comprehensive online platform that not only supports document digitization but also optimizes the competency assessment process.
+
+\section{Problem Statement}
+The Exam Online System is built to thoroughly resolve technical and business barriers in organizing online exams:
+\begin{itemize}
+    \item \textbf{Eliminate manual data entry:} Overcome the situation where teachers have to copy-paste each question by automating the data extraction process from existing document files.
+    \item \textbf{Support complex mathematical formulas:} Completely handle the problem of displaying mathematical formulas, which is a weakness of many current platforms due to font errors or broken formatting.
+    \item \textbf{Ensure fairness (Anti-cheat):} Build a strict exam environment, closely monitoring student behavior to ensure the results reflect their true capabilities.
+\end{itemize}
+
+\section{Target Users}
+The system clearly decentralizes three main user roles to ensure security and proper business flow:
+\begin{itemize}
+    \item \textbf{Admin:} High-level administrator, responsible for managing user accounts, granting permissions, and setting up the Class/Teacher structure.
+    \item \textbf{Teacher:} Subject teacher. This user has full authority to manage personal question banks, initiate exams, use AI tools to generate questions, configure proctoring, and export score reports.
+    \item \textbf{Student:} The subject directly taking the assessment, reviewing exam history, receiving AI feedback, and looking up scores.
+\end{itemize}
+
+\section{General Use-Case Diagram}
+The diagram below describes the general interaction flow between the actors (Admin, Teacher, Student) and the system through its core functions.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{pic/usercase.png}
+    \caption{General Use-Case Diagram}
+    \label{fig:erd}
+\end{figure}
+
+\chapter{SYSTEM ARCHITECTURE AND TECHNOLOGY}
+
+\section{MVC2 Architecture}
+The project is strictly implemented following the MVC2 model, allowing a clear separation between processing logic, data access, and presentation:
+\begin{itemize}
+    \item \textbf{Controller (Servlet/Spring MVC):} Acts as a navigator. Receives requests from users, calls services/DAOs for business processing, and returns the corresponding View.
+    \item \textbf{Model (DAO \& Java Beans):} Responsible for interacting directly with the database. Java objects represent data, while DAO classes contain SQL queries.
+    \item \textbf{View (JSP):} The data presentation layer. Receives data from the Controller and renders it into an HTML interface using the JSTL library.
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=Example of MVC2 flow in Controller]
+// Example from ExamController.java
+@GetMapping("/create")
+public String createForm(HttpSession session, Model model) {
+    User teacher = getTeacher(session);
+    if (teacher == null) return "redirect:/login";
+    
+    model.addAttribute("allQuestions", questionDAO.getByTeacher(teacher.getUserId()));
+    return "teacher/exam-create";
+}
+\end{lstlisting}
+
+\section{Technology Stack}
+To ensure performance and provide the best user experience, the project combines the following technologies:
+\begin{itemize}
+    \item \textbf{Backend:} Uses Java 17 combined with the Spring MVC framework. This is a highly stable choice with a coherent annotation structure and easy maintenance.
+    \item \textbf{Database:} Microsoft SQL Server is the primary relational database management system, combined with the HikariCP connection pool library to efficiently manage a large number of concurrent connections and optimize query latency.
+    \item \textbf{Frontend:} The interface is built modernly with Tailwind CSS, bringing an optimal UI/UX experience. Specifically, the KaTeX library is integrated to render MathML, helping to display mathematical expressions and formulas smoothly and sharply directly on the browser.
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=HikariCP Configuration for Database Connection Pool]
+// Configuration snippet from DBConfig.java
+HikariConfig config = new HikariConfig();
+config.setDriverClassName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+config.setJdbcUrl(props.getProperty("db.url"));
+config.setUsername(props.getProperty("db.username"));
+config.setPassword(props.getProperty("db.password"));
+config.setMaximumPoolSize(Integer.parseInt(props.getProperty("db.pool.size")));
+dataSource = new HikariDataSource(config);
+\end{lstlisting}
+
+\section{Entity-Relationship Diagram (ERD)}
+The system's database is strictly normalized to limit data redundancy and maintain integrity. The architecture consists of 7 main tables:
+\begin{enumerate}
+    \item \textbf{Users:} Stores identification information and roles of all users (Admin, Teacher, Student).
+    \item \textbf{Classes:} Manages the list of classes and assigned teachers.
+    \item \textbf{Class\_Students:} A pivot table linking students to their respective classes.
+    \item \textbf{Exams:} Stores exam configurations (duration, active status, anti-cheat settings, allowed reviews).
+    \item \textbf{Questions:} The original question bank, containing content, options (A, B, C, D), correct answers, and AI-generated status.
+    \item \textbf{Results:} Records the overall score, submission time, cheat status, and AI feedback (Gemini review) for each exam attempt.
+    \item \textbf{Result\_Details:} Stores the detailed selection of the student for each question, enabling the comprehensive exam review feature.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\textwidth]{pic/ERD.png}
+    \caption{Entity-Relationship Diagram (ERD)}
+    \label{fig:erd}
+\end{figure}
+\chapter{EXTERNAL SERVICES AND DOCUMENT PROCESSING PIPELINE}
+
+To meet the practical needs of teachers who predominantly use Microsoft Word for drafting exams, and to produce high-quality print materials, the system integrates advanced external services. This chapter deeply analyzes the inbound and outbound document processing pipelines.
+
+\section{Import Pipeline (Inbound Processing)}
+The Import Pipeline is designed to seamlessly ingest raw \texttt{.docx} files, sanitize the formatting, and extract structured question data into the system's database.
+
+\subsection{Process Flow}
+The transformation of an unstructured Word document into structured database records involves a robust multi-stage pipeline:
+\begin{enumerate}
+    \item \textbf{Upload .docx:} The \texttt{ImportController} receives the multipart file and saves it to a temporary directory.
+    \item \textbf{Python Pre-process:} A background process calls a Python script (\texttt{preprocess\_docx.py}) to clean up proprietary Word XML artifacts and normalize equations.
+    \item \textbf{Pandoc (Markdown):} The system invokes Pandoc via \texttt{ProcessBuilder} to accurately convert the sanitized document into Markdown format, ensuring mathematical formulas are preserved as LaTeX strings.
+    \item \textbf{Java Regex Parsing:} The \texttt{PandocService} utilizes complex Regular Expressions (Regex) to parse the Markdown, extracting the question content, four options, correct answer, and detailed explanations.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \centering
+    \tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!10, font=\small\sffamily]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+    
+    \begin{tikzpicture}[node distance=2cm and 1cm]
+        \node (upload) [process, fill=green!10] {1. Upload .docx};
+        \node (python) [process, right=of upload] {2. Python Pre-process};
+        \node (pandoc) [process, right=of python] {3. Pandoc (Markdown)};
+        \node (regex) [process, below=of pandoc] {4. Java Regex Parsing};
+        \node (db) [process, left=of regex, fill=orange!10] {5. Save to DB};
+        
+        \draw [arrow] (upload) -- (python);
+        \draw [arrow] (python) -- (pandoc);
+        \draw [arrow] (pandoc) -- (regex);
+        \draw [arrow] (regex) -- (db);
+    \end{tikzpicture}
+    \caption{Architecture of the Import Pipeline}
+    \label{fig:import_pipeline}
+\end{figure}
+
+\subsection{Detection Logic and Answer Identification}
+A critical challenge in parsing is identifying the correct answer designated by the teacher. The standard convention requires teachers to \underline{underline} the correct option (e.g., \underline{A}. Option text). 
+
+When Pandoc converts the document, underlined text is often transformed into custom syntax or raw HTML tags. The system employs Java Regex to "trap" these tags. First, it normalizes Pandoc's specific underline syntax into standard HTML tags.
+
+\begin{lstlisting}[language=Java, caption=Regex logic for normalizing and detecting correct answers in PandocService.java]
+// 1. Recover underline format from Pandoc output
+markdown = markdown.replaceAll("(?i)\\[([ABCD])\\]\\{\\.underline\\}", "<u>$1</u>");
+
+// 2. Identify the correct answer based on the <u> tag
+if (block.contains("<u>A</u>")) { q.setCorrectAns("A"); }
+else if (block.contains("<u>B</u>")) { q.setCorrectAns("B"); }
+else if (block.contains("<u>C</u>")) { q.setCorrectAns("C"); }
+else if (block.contains("<u>D</u>")) { q.setCorrectAns("D"); }
+\end{lstlisting}
+
+\section{Export Pipeline (Outbound Processing)}
+To generate professional, high-fidelity printed exams, the system employs an Export Pipeline powered by the \texttt{PdfExportService}, utilizing the LaTeX typesetting system.
+
+\subsection{LaTeX Template Injection}
+Instead of relying on standard HTML-to-PDF converters which often break complex mathematical equations, the system programmatically generates a raw \texttt{.tex} file. The \texttt{PdfExportService} dynamically injects database records (Exam details, Questions, Options) into a predefined LaTeX document structure. 
+
+To prevent LaTeX compilation failures caused by special characters, a \texttt{safeLatex} utility method sanitizes all text inputs (e.g., escaping \texttt{\%} to \texttt{\textbackslash\%}).
+
+\subsection{Smart Column Algorithm}
+A major UX enhancement in the export module is the \textbf{Smart Column Algorithm}. It calculates the optimal layout for multiple-choice options to minimize paper waste and improve readability.
+
+The algorithm evaluates the maximum character length among the four options for a given question and makes a dynamic layout decision:
+\begin{itemize}
+    \item \textbf{4 Columns (\texttt{maxLen} < 20):} Used for very short options.
+    \item \textbf{2 Columns (20 $\le$ \texttt{maxLen} < 60):} Used for medium-length options, placing A and C in the first column, B and D in the second.
+    \item \textbf{1 Column (\texttt{maxLen} $\ge$ 60):} Used for lengthy text or complex equations, stacking options vertically.
+\end{itemize}
+
+\begin{lstlisting}[language=Java, caption=Implementation of the Smart Column Algorithm]
+int maxLen = Math.max(Math.max(optA.length(), optB.length()), 
+                      Math.max(optC.length(), optD.length()));
+int cols = 1;
+
+if (maxLen < 20) {
+    cols = 4; // Very short answers
+} else if (maxLen < 60) {
+    cols = 2; // Medium answers
+}
+// Inject corresponding \begin{multicols}{cols} into the .tex string
+\end{lstlisting}
+
+\subsection{pdflatex Compilation via ProcessBuilder}
+Once the \texttt{.tex} file is fully assembled, Java's \texttt{ProcessBuilder} is utilized to execute system-level commands, triggering the \texttt{pdflatex} engine. 
+
+Notably, the system executes the compilation process \textit{twice} sequentially. This double-pass compilation is a standard LaTeX requirement to properly resolve internal references, page numbers (e.g., \texttt{\textbackslash pageref\{LastPage\}}), and layout adjustments.
+
+\chapter{AI INTEGRATION AND ANTI-CHEAT MECHANISM}
+
+To elevate the system from a traditional testing platform to an intelligent educational tool, this project integrates Google's Generative AI. Furthermore, to ensure the integrity of online assessments, a robust, client-side anti-cheat state machine is implemented. This chapter details the technical execution of these two core modules.
+
+\section{Gemini AI Integration}
+The system utilizes the Gemini API to automate question generation for teachers and provide a personalized AI Tutor for students.
+
+\subsection{API Configuration: Gemini 2.5 Flash}
+For the generative model, \texttt{gemini-2.5-flash} was selected over other variants. This model offers an optimal balance between low latency, cost-effectiveness, and high reasoning capabilities, which is crucial for real-time web applications.
+
+\subsection{Prompt Engineering Techniques}
+Interacting with Large Language Models (LLMs) requires strict Prompt Engineering to ensure the output is deterministic, parsable, and UI-friendly. Two major techniques were applied:
+
+\textbf{1. Forcing JSON Output for Question Generation:}\\
+When teachers request AI to generate questions, the system must parse the response directly into a List of \texttt{Question} objects. To guarantee a valid JSON array, the API request configuration injects \texttt{responseMimeType: "application/json"}. This acts as a "golden key," forcing the Gemini model to natively escape internal characters and strictly adhere to the JSON format.
+
+\begin{lstlisting}[language=Java, caption=API call and JSON parsing logic in GeminiService.java]
+String systemInstruction = """
+    Ban la giao vien toan. Hay tao cau hoi trac nghiem theo yeu cau.
+    BAT BUOC TRA VE DUY NHAT MOT MANG JSON. Khong markdown, khong text.
+    Trong JSON, cac dau gach cheo nguoc cua LaTeX PHAI duoc escape (vi du: dung \\\\int thay vi \\int).
+    [
+      {
+        "category": "Ten chu de",
+        "content": "Noi dung cau hoi ($...$ cho LaTeX)",
+        "option_a": "A", "option_b": "B", "option_c": "C", "option_d": "D",
+        "correct_ans": "A",
+        "explanation": "Loi giai",
+        "difficulty": "Hard"
+      }
+    ]
+    """;
+
+Map<String, Object> requestMap = Map.of(
+    "contents", List.of(Map.of("parts", List.of(Map.of("text", fullPrompt)))),
+    "generationConfig", Map.of(
+        "temperature", 0.7,
+        "responseMimeType", "application/json" // Crucial for valid JSON parsing
+    )
+);
+\end{lstlisting}
+
+\textbf{2. Preventing Markdown Tables for UI Consistency:}\\
+For the Student AI Tutor feature, negative constraints are applied directly in the System Instruction: \textit{"Tuyệt đối KHÔNG dùng bảng (table) markdown, KHÔNG dùng các ký tự trang trí lạ"} to prevent UI breakage.
+
+\subsection{AI Tutor Feature: Context-Aware Assistance}
+When a student reviews their exam, they can invoke the AI Tutor for specific questions. The frontend JavaScript captures the exact context of the question (the content and the 4 options) and constructs a dynamic prompt. 
+
+\section{Anti-Cheat State Machine}
+To mimic the strictness of a physical examination room, the \texttt{take-exam.jsp} interface implements a JavaScript-based surveillance system.
+
+\subsection{Fullscreen and Focus Isolation}
+Upon starting the exam, the system invokes the browser's Fullscreen API (\texttt{requestFullscreen()}), locking the interface to occupy the entire display. To prevent students from searching for answers externally, multiple event listeners are deployed:
+\begin{itemize}
+    \item \textbf{Blur Event:} Triggers immediately if the user switches to another tab or application.
+    \item \textbf{Keyboard Hooks:} Neutralizes shortcuts used for cheating, such as \texttt{F12}, \texttt{Ctrl+C}, and \texttt{Escape}.
+\end{itemize}
+
+\subsection{The 3-Strike Rule Algorithm}
+The core of the surveillance system is a deterministic state machine governed by the "3-Strike Rule" (allowing a maximum of 3 violations). 
+
+The system utilizes an asynchronous "Radar" (\texttt{setInterval}) that scans the environment every 3 seconds. If a violation is detected, the \texttt{handleCheat()} function transitions the system into a \textbf{Warning State}. If the \texttt{cheatCount} reaches the maximum threshold, the system transitions to the \textbf{Terminate State}: it injects an \texttt{isCheating = true} payload into the hidden form, immediately stops the timer, and forcefully submits the exam to the server.
+
+\begin{lstlisting}[language=Java, caption=Implementation of the 3-Strike Rule and Anti-Cheat Radar]
+let cheatCount = 0;
+const MAX_CHEAT = 3;
+
+// Radar sweeping every 3 seconds
+setInterval(() => {
+    if (examStarted && !isSubmitting && !isWarningOpen && !document.fullscreenElement) {
+        handleCheat();
+    }
+}, 3000);
+
+function handleCheat() {
+    if (!examStarted || isSubmitting || isWarningOpen) return;
+
+    isWarningOpen = true; // Lock radar state
+    cheatCount++;
+    
+    if (cheatCount >= MAX_CHEAT) {
+        // Strike 3: Terminate and auto-submit
+        document.getElementById('isCheatingInput').value = 'true';
+        clearInterval(timerInterval);
+        isSubmitting = true;
+        alert('VIOLATION! Exam suspended. Auto-submitting with 0 score.');
+        document.getElementById('examForm').submit();
+    } else {
+        // Strike 1 & 2: Show Warning Screen
+        document.getElementById('cheat-count-display').textContent = cheatCount;
+        document.getElementById('exam-content').style.display = 'none';
+        document.getElementById('cheat-warning-screen').style.display = 'flex';
+    }
+}
+\end{lstlisting}
+
+\chapter{CONCLUSION AND SYSTEM LIMITATIONS}
+
+\section{Achievements}
+The development and implementation of the Exam Online System have successfully met the initial project objectives. 
+\begin{itemize}
+    \item \textbf{Robust Architecture:} The application operates smoothly and efficiently, strictly adhering to the MVC2 architectural pattern.
+    \item \textbf{Advanced Technology Integration:} The project successfully integrated cutting-edge technologies into a cohesive platform. The incorporation of Google's Gemini AI and external system-level APIs (Pandoc, pdfLaTeX) elevates the application from a basic CRUD system to a comprehensive, intelligent educational tool.
+\end{itemize}
+
+\section{System Limitations}
+Despite the accomplishments, the current iteration of the system exhibits several technical and operational limitations that need to be addressed in future phases:
+
+\begin{itemize}
+    \item \textbf{Performance Bottlenecks (Synchronous OS Calls):} The invocation of OS-level processes (such as Python scripts, Pandoc, and \texttt{pdflatex}) is currently handled synchronously. This execution model can lead to severe thread-blocking and significant performance degradation.
+    \item \textbf{Tight Environment Dependencies:} The system's advanced features are heavily dependent on the host server's local environment. For the document processing pipelines to function, the server must have Python, Pandoc, and a TeX distribution pre-installed and globally configured.
+    \item \textbf{AI Accuracy and Hallucinations:} While the Gemini model performs exceptionally well for general inquiries, it occasionally suffers from "hallucinations" when dealing with highly advanced, domain-specific mathematical knowledge.
+\end{itemize}
+
+\section{Future Commitments and Enhancements}
+Recognizing the current technical constraints, we propose the following strategic enhancements to elevate the system's architecture and security in the upcoming academic term:
+
+\begin{enumerate}
+    \item \textbf{Migration to Microservices Architecture:} 
+    In the next semester, we commit to upgrading the system from a monolithic architecture to a Microservices approach. We will decouple the resource-heavy document processing modules into separate, dedicated services running on \textbf{Python FastAPI}.
+    
+    \item \textbf{Server-Side Anti-Cheat Implementation:} 
+    To ensure absolute security and integrity for the examination system, we will conduct in-depth research and implementation of \textbf{Server-Side Anti-Cheat} mechanisms. 
+\end{enumerate}
+
+\appendix
+
+\chapter{BACKBONE CODE}
+This appendix contains the source code for the fundamental components that drive the system's core functionalities.
+
+\section{GeminiService.java}
+This class encapsulates the logic for calling the Gemini API and parsing the resulting JSON payload to dynamically generate questions and AI feedback.
+
+\begin{lstlisting}[language=Java, caption=API call and JSON parsing logic in GeminiService.java]
+package com.prj301.service;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.prj301.model.Question;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URI;
+import java.net.http.*;
+import java.time.Duration;
+import java.util.*;
+
+public class GeminiService {
+
+    private static final String API_KEY;
+    private static final String GEMINI_URL =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=";
+
+    static {
+        try {
+            Properties props = new Properties();
+            InputStream is = GeminiService.class.getClassLoader()
+                                                .getResourceAsStream("db.properties");
+            props.load(is);
+            API_KEY = props.getProperty("gemini.api.key");
+        } catch (IOException e) {
+            throw new RuntimeException("Cannot load gemini.api.key", e);
+        }
+    }
+
+    private final HttpClient httpClient = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(30))
+            .build();
+            
+    private final ObjectMapper mapper = new ObjectMapper()
+            .configure(JsonParser.Feature.ALLOW_UNQUOTED_CONTROL_CHARS, true);
+
+    public List<Question> generateQuestions(String prompt) {
+        String systemInstruction = """
+            Ban la giao vien toan. Hay tao cau hoi trac nghiem theo yeu cau.
+            BAT BUOC TRA VE DUY NHAT MOT MANG JSON. Khong markdown, khong text.
+            Trong JSON, cac dau gach cheo nguoc cua LaTeX PHAI duoc escape (vi du: dung \\\\int thay vi \\int).
+            [
+              {
+                "category": "Ten chu de",
+                "content": "Noi dung cau hoi ($...$ cho LaTeX)",
+                "option_a": "A", "option_b": "B", "option_c": "C", "option_d": "D",
+                "correct_ans": "A",
+                "explanation": "Loi giai",
+                "difficulty": "Hard"
+              }
+            ]
+            """;
+
+        String fullPrompt = systemInstruction + "\n\nYeu cau: " + prompt;
+
+        try {
+            Map<String, Object> requestMap = Map.of(
+                "contents", List.of(Map.of("parts", List.of(Map.of("text", fullPrompt)))),
+                "generationConfig", Map.of(
+                    "temperature", 0.7,
+                    "responseMimeType", "application/json"
+                )
+            );
+            String requestBody = mapper.writeValueAsString(requestMap);
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(GEMINI_URL + API_KEY))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+                    .build();
+
+            HttpResponse<String> response = httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString()).join();
+
+            JsonNode root = mapper.readTree(response.body());
+            String text = root.path("candidates").get(0)
+                              .path("content").path("parts").get(0)
+                              .path("text").asText();
+
+            int startIndex = text.indexOf('[');
+            int endIndex = text.lastIndexOf(']');
+            if (startIndex != -1 && endIndex != -1 && startIndex < endIndex) {
+                text = text.substring(startIndex, endIndex + 1);
+            }
+
+            return parseQuestions(text);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public String explainToStudent(String studentQuestion) {
+        String systemInstruction = "Ban la gia su toan tan tam. Giai thich ngan gon, ro rang. Dung LaTeX ($...$) cho cong thuc. QUAN TRONG: Tuyet doi KHONG dung bang (table) markdown, KHONG dung cac ky tu trang tri la.";
+        String fullPrompt = systemInstruction + "\n\nCau hoi: " + studentQuestion;
+        return callGeminiApi(fullPrompt);
+    }
+
+    public String evaluateStudentPerformance(String studentName, double score, int totalQ, String examName) {
+        String fullPrompt = String.format(
+            "Dong vai giao vien, nhan xet (toi da 3 cau) cho hoc sinh %s thi %s dat %.1f/%d. Dong vien va khuyen on tap.",
+            studentName, examName, score, totalQ
+        );
+        return callGeminiApi(fullPrompt);
+    }
+
+    private String callGeminiApi(String promptText) {
+        try {
+            Map<String, Object> requestMap = Map.of(
+                "contents", List.of(Map.of("parts", List.of(Map.of("text", promptText))))
+            );
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(GEMINI_URL + API_KEY))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(requestMap)))
+                    .build();
+
+            HttpResponse<String> response = httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString()).join();
+            return mapper.readTree(response.body()).path("candidates").get(0)
+                         .path("content").path("parts").get(0).path("text").asText();
+        } catch (Exception e) {
+            return "He thong AI dang ban, vui long thu lai sau!";
+        }
+    }
+
+    private List<Question> parseQuestions(String json) throws Exception {
+        List<Question> list = new ArrayList<>();
+        JsonNode arr = mapper.readTree(json);
+        for (JsonNode node : arr) {
+            Question q = new Question();
+            q.setCategory(node.path("category").asText());
+            q.setContent(node.path("content").asText());
+            q.setOptionA(node.path("option_a").asText());
+            q.setOptionB(node.path("option_b").asText());
+            q.setOptionC(node.path("option_c").asText());
+            q.setOptionD(node.path("option_d").asText());
+            q.setCorrectAns(node.path("correct_ans").asText());
+            q.setExplanation(node.path("explanation").asText());
+            q.setDifficulty(node.path("difficulty").asText("Medium"));
+            list.add(q);
+        }
+        return list;
+    }
+}
+\end{lstlisting}
+\section{PandocService.java}
+This class contains the logic for controlling system-level processes, specifically handling the execution of Python scripts and Pandoc for the document import pipeline.
+
+\begin{lstlisting}[language=Java, caption=System process control logic in PandocService.java]
+package com.prj301.service;
+
+import com.prj301.model.Question;
+
+import java.io.*;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.*;
+
+public class PandocService {
+
+    private static final String PYTHON_TOOLS_DIR = "C:\\PRJ301\\python_tools";
+    private static final String PYTHON_SCRIPT_NAME = "preprocess_docx.py";
+
+    public String convertDocxToMarkdown(File docxFile) throws Exception {
+        String outputDir = docxFile.getParent();
+        File processedDocx = new File(outputDir, "processed_" + docxFile.getName());
+        
+        File pythonDir = new File(PYTHON_TOOLS_DIR);
+        File pythonScript = new File(pythonDir, PYTHON_SCRIPT_NAME);
+
+        File pyLogFile = new File(outputDir, "python_log.txt");
+        ProcessBuilder pyPb = new ProcessBuilder(
+            "python", 
+            pythonScript.getName(),
+            docxFile.getAbsolutePath(),
+            processedDocx.getAbsolutePath()
+        );
+        pyPb.directory(pythonDir); 
+        pyPb.environment().put("PYTHONIOENCODING", "UTF-8"); 
+        pyPb.redirectErrorStream(true);
+        pyPb.redirectOutput(pyLogFile); 
+        
+        Process pyProcess = pyPb.start();
+        boolean pyFinished = pyProcess.waitFor(15, TimeUnit.SECONDS);
+
+        File fileToPandoc = processedDocx.exists() ? processedDocx : docxFile;
+        File pandocLogFile = new File(outputDir, "pandoc_log.txt");
+        
+        ProcessBuilder pb = new ProcessBuilder(
+            "pandoc",
+            fileToPandoc.getAbsolutePath(),
+            "-t", "markdown",
+            "--wrap=none", 
+            "--extract-media=" + outputDir,
+            "-o", outputDir + "/output.md"
+        );
+        pb.redirectErrorStream(true);
+        pb.redirectOutput(pandocLogFile); 
+
+        Process process = pb.start();
+        boolean pandocFinished = process.waitFor(15, TimeUnit.SECONDS);
+
+        File mdFile = new File(outputDir, "output.md");
+        return Files.readString(mdFile.toPath());
+    }
+
+    public List<Question> parseMarkdown(String markdown, int teacherId) {
+        List<Question> questions = new ArrayList<>();
+
+        markdown = markdown.replaceAll("(?m)^>\\s*", "");
+        markdown = markdown.replace("**", ""); 
+        markdown = markdown.replace("\\$", "$");   
+        markdown = markdown.replace("\\^", "^");
+        markdown = markdown.replace("\\_", "_");
+        markdown = markdown.replace("\\*", "*");
+        markdown = markdown.replaceAll("\\${2,}", "\\$");
+        markdown = markdown.replace("\\\\", "\\"); 
+        markdown = markdown.replaceAll("(?i)\\[([ABCD])\\]\\{\\.underline\\}", "<u>$1</u>");
+
+        String[] blocks = markdown.split("(?i)(?=\\s*Câu\\s*\\d+)");
+
+        for (String block : blocks) {
+            if (!block.toLowerCase().contains("câu")) continue;
+            try {
+                Question q = new Question();
+                q.setTeacherId(teacherId);
+                q.setDifficulty("Medium");
+                q.setCategory("Chưa phân loại");
+
+                Pattern pContent = Pattern.compile("(?i)\\s*Câu\\s*\\d+[:\\.]?\\s*(.+?)(?=\\s*(?:<u>)?\\s*A\\s*(?:</u>)?\\s*[\\.\\)])", Pattern.DOTALL);
+                Matcher mContent = pContent.matcher(block);
+                if (mContent.find()) {
+                    q.setContent(mContent.group(1).trim());
+                }
+
+                q.setOptionA(cleanOption(extractOption(block, "A", "B")));
+                q.setOptionB(cleanOption(extractOption(block, "B", "C")));
+                q.setOptionC(cleanOption(extractOption(block, "C", "D")));
+                q.setOptionD(cleanOption(extractLastOption(block, "D")));
+
+                if (block.contains("<u>A</u>")) { q.setCorrectAns("A"); }
+                else if (block.contains("<u>B</u>")) { q.setCorrectAns("B"); }
+                else if (block.contains("<u>C</u>")) { q.setCorrectAns("C"); }
+                else if (block.contains("<u>D</u>")) { q.setCorrectAns("D"); }
+                else { q.setCorrectAns("A"); }
+
+                Pattern pExp = Pattern.compile("(?i)Lời giải\\s*\\n+(.+)", Pattern.DOTALL);
+                Matcher mExp = pExp.matcher(block);
+                if (mExp.find()) {
+                    q.setExplanation(mExp.group(1).trim());
+                }
+
+                if (q.getContent() != null && !q.getContent().isEmpty()) {
+                    questions.add(q);
+                }
+            } catch (Exception e) {
+                System.err.println("Parse Error: " + e.getMessage());
+            }
+        }
+        return questions;
+    }
+
+    private String extractOption(String block, String currentOpt, String nextOpt) {
+        String regex = "(?i)(?:<u>)?\\s*" + currentOpt + "\\s*(?:</u>)?\\s*[\\.\\)]\\s*(.+?)(?=\\s*(?:<u>)?\\s*" + nextOpt + "\\s*(?:</u>)?\\s*[\\.\\)])";
+        Pattern p = Pattern.compile(regex, Pattern.DOTALL);
+        Matcher m = p.matcher(block);
+        if (m.find()) return m.group(1).trim();
+        return "";
+    }
+
+    private String extractLastOption(String block, String currentOpt) {
+        String regex = "(?i)(?:<u>)?\\s*" + currentOpt + "\\s*(?:</u>)?\\s*[\\.\\)]\\s*(.+?)(?=\\n\\s*Lời giải|$)";
+        Pattern p = Pattern.compile(regex, Pattern.DOTALL);
+        Matcher m = p.matcher(block);
+        if (m.find()) return m.group(1).trim();
+        return "";
+    }
+
+    private String cleanOption(String opt) {
+        if (opt == null) return "";
+        return opt.replaceAll("(?i)(?:</u>|</ins>|</span>)$", "")
+                  .replaceAll("^\\.", "")
+                  .replaceAll("\\s*\\.$", "") 
+                  .replaceAll("\\n+", " ")    
+                  .trim();
+    }
+}
+\end{lstlisting}
+
+\section{AntiCheat.js}
+This script implements the client-side surveillance mechanism, specifically containing the code that captures `blur` and `fullscreenchange` events to enforce the examination rules.
+
+\begin{lstlisting}[language=Java, caption=Event listeners for blur and fullscreenchange in take-exam.jsp]
+let isSubmitting = false;
+let examStarted = false; 
+let isWarningOpen = false;
+
+function startExam() {
+    let elem = document.documentElement;
+    let requestFS = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('exam-content').style.display = 'flex';
+    examStarted = true; 
+    startTimer();
+
+    if (requestFS) {
+        requestFS.call(elem).catch(err => {
+            console.log("User denied initial fullscreen");
+        });
+    }
+
+    setInterval(() => {
+        if (examStarted && !isSubmitting && !isWarningOpen && !document.fullscreenElement) {
+            handleCheat();
+        }
+    }, 3000);
+}
+
+let cheatCount = 0;
+const MAX_CHEAT = 3;
+
+function handleCheat() {
+    if (!examStarted || isSubmitting || isWarningOpen) return;
+
+    isWarningOpen = true; 
+    cheatCount++;
+    
+    document.getElementById('cheat-count').textContent = cheatCount;
+    document.getElementById('warning-banner').classList.remove('hidden');
+    document.getElementById('warning-banner').classList.add('block');
+    
+    if (cheatCount >= MAX_CHEAT) {
+        document.getElementById('isCheatingInput').value = 'true';
+        clearInterval(timerInterval);
+        isSubmitting = true;
+        alert('VIOLATION DETECTED! You have violated the rules over 3 times. Auto-submitting with 0 score!');
+        document.getElementById('examForm').submit();
+    } else {
+        document.getElementById('cheat-count-display').textContent = cheatCount;
+        document.getElementById('exam-content').style.display = 'none';
+        document.getElementById('cheat-warning-screen').style.display = 'flex';
+    }
+}
+
+function resumeExam() {
+    let elem = document.documentElement;
+    let requestFS = elem.requestFullscreen || elem.webkitRequestFullscreen;
+    
+    if (requestFS) {
+        let promise = requestFS.call(elem);
+        if (promise !== undefined) {
+            promise.then(() => {
+                document.getElementById('cheat-warning-screen').style.display = 'none';
+                document.getElementById('exam-content').style.display = 'flex';
+                setTimeout(() => { isWarningOpen = false; }, 1000); 
+            }).catch(err => {
+                alert('You MUST select Allow Fullscreen to continue the exam!');
+            });
+        }
+    }
+}
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+window.addEventListener('blur', () => {
+    if (examStarted && !isSubmitting && !isWarningOpen) {
+        handleCheat();
+    }
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'F12') e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && ['i', 'I', 'j', 'J', 'c', 'C'].includes(e.key)) e.preventDefault();
+    if (e.ctrlKey && ['u', 'U', 'c', 'C', 's', 'S', 'a', 'A', 'p', 'P'].includes(e.key)) e.preventDefault();
+    if (e.metaKey && ['c', 'C', 'a', 'A', 'p', 'P'].includes(e.key)) e.preventDefault();
+    
+    if (e.key === 'Escape' && examStarted && !isWarningOpen) {
+        e.preventDefault();
+        handleCheat();
+    }
+});
+\end{lstlisting}
+
+\chapter{ENVIRONMENT SETUP INSTRUCTIONS}
+To fully run the system, including the import and export pipelines, the host environment requires specific external dependencies. Below is the list of installation commands for Pandoc, TeX Live, and Python.
+\\For window, user open command prompt CMD by syntax: Window + R, open: cmd, click OK
+\section*{1. Installing Python}
+\begin{lstlisting}[language=bash, caption=Python Installation Commands]
+# For Windows (Using winget)
+winget install Python.Python.3.11
+
+# For macOS (Using Homebrew)
+brew install python
+
+# Verify installation
+python --version
+pip install docx2txt
+\end{lstlisting}
+
+\section*{2. Installing Pandoc}
+\begin{lstlisting}[language=bash, caption=Pandoc Installation Commands]
+# For Windows
+winget install JohnMacFarlane.Pandoc
+
+# For macOS
+brew install pandoc
+
+# Verify installation
+pandoc --version
+\end{lstlisting}
+
+\section*{3. Installing TeX Live (or MikTeX)}
+\begin{lstlisting}[language=bash, caption=TeX Distribution Installation Commands]
+# For Windows (Download MikTeX installer or use winget)
+winget install MiKTeX.MiKTeX
+
+# For macOS (MacTeX)
+brew install --cask mactex-no-gui
+
+# Verify pdflatex command is available in PATH
+pdflatex --version
+\end{lstlisting}
+
+\chapter{VIDEO DEMO AND TEST CASES}
+This section provides visual evidence of the system in operation, including links to video demonstrations of the main features and images depicting test case results (both Success and Fail scenarios).
+
+\section{Video Demonstration}
+The video demo showcasing the complete workflow—from teacher exam creation and AI generation to student execution and anti-cheat enforcement—can be viewed at the following link:
+
+\vspace{0.5cm}
+\noindent \textbf{Demo Link:} \url{https://your-video-link-here.com}
+\vspace{0.5cm}
+
+\section{Test Case Results}
+
+\subsection{Success Scenarios}
+\begin{figure}[!ht]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{path/to/success_test.png}
+    \caption{Successful test case execution}
+    \label{fig:test_success}
+\end{figure}
+
+\subsection{Failure Scenarios}
+\begin{figure}[!ht]
+    \centering
+    % \includegraphics[width=0.8\textwidth]{path/to/fail_test.png}
+    \caption{Failed test case execution with error handling}
+    \label{fig:test_fail}
+\end{figure}
+
+\end{document}

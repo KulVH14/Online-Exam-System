@@ -1,0 +1,40 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{\numberline {1}INTRODUCTION AND SYSTEM BUSINESS REQUIREMENTS}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Project Context}{3}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{3}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Target Users}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}General Use-Case Diagram}{4}{section.1.4}%
+\contentsline {chapter}{\numberline {2}SYSTEM ARCHITECTURE AND TECHNOLOGY}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}MVC2 Architecture}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Technology Stack}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Entity-Relationship Diagram (ERD)}{6}{section.2.3}%
+\contentsline {chapter}{\numberline {3}EXTERNAL SERVICES AND DOCUMENT PROCESSING PIPELINE}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Import Pipeline (Inbound Processing)}{8}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Process Flow}{8}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Detection Logic and Answer Identification}{9}{subsection.3.1.2}%
+\contentsline {section}{\numberline {3.2}Export Pipeline (Outbound Processing)}{9}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}LaTeX Template Injection}{9}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Smart Column Algorithm}{10}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}pdflatex Compilation via ProcessBuilder}{10}{subsection.3.2.3}%
+\contentsline {chapter}{\numberline {4}AI INTEGRATION AND ANTI-CHEAT MECHANISM}{11}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Gemini AI Integration}{11}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}API Configuration: Gemini 2.5 Flash}{11}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Prompt Engineering Techniques}{11}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}AI Tutor Feature: Context-Aware Assistance}{12}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}Anti-Cheat State Machine}{12}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Fullscreen and Focus Isolation}{12}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}The 3-Strike Rule Algorithm}{13}{subsection.4.2.2}%
+\contentsline {chapter}{\numberline {5}CONCLUSION AND SYSTEM LIMITATIONS}{14}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Achievements}{14}{section.5.1}%
+\contentsline {section}{\numberline {5.2}System Limitations}{14}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Future Commitments and Enhancements}{15}{section.5.3}%
+\contentsline {chapter}{\numberline {A}BACKBONE CODE}{16}{appendix.A}%
+\contentsline {section}{\numberline {A.1}GeminiService.java}{16}{section.A.1}%
+\contentsline {section}{\numberline {A.2}PandocService.java}{19}{section.A.2}%
+\contentsline {section}{\numberline {A.3}AntiCheat.js}{22}{section.A.3}%
+\contentsline {chapter}{\numberline {B}ENVIRONMENT SETUP INSTRUCTIONS}{25}{appendix.B}%
+\contentsline {chapter}{\numberline {C}VIDEO DEMO AND TEST CASES}{27}{appendix.C}%
+\contentsline {section}{\numberline {C.1}Video Demonstration}{27}{section.C.1}%
+\contentsline {section}{\numberline {C.2}Test Case Results}{27}{section.C.2}%
+\contentsline {subsection}{\numberline {C.2.1}Success Scenarios}{27}{subsection.C.2.1}%
+\contentsline {subsection}{\numberline {C.2.2}Failure Scenarios}{27}{subsection.C.2.2}%
